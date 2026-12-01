@@ -13,7 +13,7 @@
         --bg: #f6f8f9;
         --card: #ffffff;
         --text: #0f172a;
-        --muted: #5b6670;
+        --muted: #39434b;
         --border: rgba(167, 169, 172, 0.55);
         --shadow: 0 10px 25px rgba(2, 23, 28, 0.08);
         --radius: 14px;
@@ -90,7 +90,7 @@
         width: 100%;
       }
 
-      details {
+      .chapter {
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: var(--radius);
@@ -99,7 +99,7 @@
         overflow: visible;
       }
 
-      summary {
+      .chapter-toggle {
         cursor: pointer;
         padding: 14px 16px;
         font-weight: 700;
@@ -109,12 +109,12 @@
         list-style: none;
         gap: 10px;
       }
-      summary::-webkit-details-marker {
+      .chapter-toggle::-webkit-details-marker {
         display: none;
       }
 
-      details > summary {
-        background: #5b6670;
+      .chapter-toggle {
+        background: #414c55;
         color: #fff;
         border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       }
@@ -137,7 +137,8 @@
         line-height: 1;
         letter-spacing: 0.2px;
         color: #ffffff;
-        background: linear-gradient(135deg, rgba(223, 134, 29, 0.95), rgba(223, 134, 29, 0.7));
+        background: #df861d;
+        color: #000;
         border: 1px solid rgba(255, 255, 255, 0.25);
         box-shadow: 0 6px 16px rgba(2, 23, 28, 0.12);
 
@@ -154,7 +155,7 @@
         border: 1px solid rgba(255, 255, 255, 0.2);
         flex: 0 0 auto;
       }
-      details[open] .chev {
+      .chapter-toggle[aria-expanded="true"] .chev {
         background: rgb(223, 133, 29);
         border-color: rgb(223, 133, 29);
       }
@@ -180,7 +181,7 @@
         width: min(100%, 840px); /* adjust 900px to taste */
       }
 
-      .card h4 {
+      .card h3 {
         margin: 0;
         padding: 10px 12px;
         font-size: 14px;
@@ -191,10 +192,10 @@
         justify-content: space-between;
         gap: 10px;
       }
-      .card h4 .tag {
+      .card h3 .tag {
         font-size: 12px;
         font-weight: 800;
-        color: var(--accent2);
+        color: #783900;
         letter-spacing: 0.2px;
       }
 
@@ -203,6 +204,10 @@
         width: 100%;
         height: clamp(520px, 75vh, 850px);
         background: #fff;
+      }
+      /* Keep all media frames at 802px; request a 729px plugin height. */
+      .embed-3play--media {
+        height: 802px;
       }
       .embed-3play iframe {
         width: 100%;
@@ -307,18 +312,65 @@
           justify-self: stretch;
         }
       }
+
+      /* Accessibility refinements; media frame dimensions are unchanged. */
+      .page, .header-inner, .footer-inner, .videos { grid-template-columns: minmax(0, 1fr); }
+      .header-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); }
+      .footer-inner { grid-template-columns: minmax(0, 1fr) auto; }
+      body { line-height: 1.5; overflow-wrap: anywhere; }
+      .chapter-heading { margin: 0; font-size: 1rem; }
+      .chapter-toggle { width: 100%; font: inherit; font-weight: 700; text-align: left; border: 0; min-height: 44px; }
+      .summary-left, .card h3 { flex-wrap: wrap; }
+      .summary-left > span { min-width: 0; }
+      .chip { white-space: normal; line-height: 1.5; }
+      .chev { background: #414c55; border: 1px solid white; color: white; }
+      .chapter-toggle[aria-expanded="true"] .chev { background: #df861d; color: #000; transform: rotate(180deg); }
+      .card { overflow: visible; min-width: 0; }
+      .card h3 { font-size: 1rem; }
+      .card h3 .tag, .chip { font-size: .875rem; }
+      .pending { font-size: 1rem; background: #f6f8f9; }
+      .search-label { display: block; font-size: 1rem; margin-bottom: 4px; }
+      input[type="search"] { background: #fff; color: #171717; border: 2px solid #fff; font-size: 1rem; min-height: 44px; min-width: 0; }
+      input[type="search"]::placeholder { color: #39434b; opacity: 1; }
+      input[type="search"]:focus { border-color: #171717; box-shadow: none; }
+      .openlink a, .footer-links a { display: inline-block; min-height: 44px; min-width: 44px; padding: 10px 0; text-decoration: underline; border-bottom: 0; }
+      .openlink a:hover, .footer-links a:hover { text-decoration-thickness: 3px; opacity: 1; }
+      :focus-visible, .openlink a:focus-visible { outline: 3px solid #171717; outline-offset: 3px; }
+      header :focus-visible, .chapter-toggle:focus-visible, .footer-links a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px #171717; }
+      .chapter-toggle:focus-visible { outline-offset: -5px; box-shadow: inset 0 0 0 2px #171717; }
+      footer { background: #035365; }
+      .footer-logo img { max-width: min(100%, 320px); height: auto; max-height: 60px; object-fit: contain; }
+      .footer-logo { min-width: 0; }
+      .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); background: #fff; color: #171717; padding: 12px; z-index: 5; }
+      .skip-link:focus { transform: none; }
+      #search-status:empty { margin: 0; }
+      [hidden] { display: none !important; }
+      @media (max-width: 720px) {
+        .header-inner, .footer-inner { grid-template-columns: minmax(0, 1fr); }
+        header h1 { font-size: 1.75rem; }
+        .footer-logo { justify-content: flex-start; }
+      }
+      @media (forced-colors: active) {
+        :focus-visible, header :focus-visible, .chapter-toggle:focus-visible, .footer-links a:focus-visible, .openlink a:focus-visible { outline: 3px solid Highlight; }
+        .chapter-toggle, .chip, .chev { border: 1px solid ButtonText; }
+      }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to media</a>
     <div class="page">
       <header>
         <div class="header-inner">
           <h1>Better Balance, More Mobility: Gain Greater Stability and Strength at Any Age Online Video</h1>
-          <input id="search" type="search" placeholder="Search videos and audio..." aria-label="Search videos and audio" />
+          <div role="search" aria-label="Media search"><label for="search" class="search-label">Search videos and audio</label><input id="search" type="search" placeholder="Search videos and audio..." aria-label="Search videos and audio" /></div>
         </div>
       </header>
 
-      <main id="chapters"></main>
+      <main id="main" tabindex="-1">
+        <p id="search-status" role="status" aria-atomic="true"></p>
+        <div id="chapters"></div>
+      </main>
 
       <footer>
         <div class="footer-inner">
@@ -472,7 +524,7 @@
       // /show?embed=iframe is its documented iframe endpoint. We preserve
       // each video's original 3Play project/file, template, and target IDs.
       // The provider may still load video from its configured source internally.
-      function get3PlaySources(hostedUrl) {
+      function get3PlaySources(hostedUrl, mediaType) {
         if (!hostedUrl || typeof hostedUrl !== "string") return null;
         try {
           const hosted = new URL(hostedUrl.trim());
@@ -484,7 +536,7 @@
           hosted.searchParams.forEach((value, key) => iframe.searchParams.append(key, value));
           // Size of the 3Play interface, including any accessibility tools.
           if (!iframe.searchParams.has("width")) iframe.searchParams.set("width", "100%");
-          if (!iframe.searchParams.has("height")) iframe.searchParams.set("height", "720px");
+          if (!iframe.searchParams.has("height")) iframe.searchParams.set("height", "729px");
           return { iframeUrl: iframe.toString(), hostedUrl: hosted.toString() };
         } catch (_error) {
           return null;
@@ -504,7 +556,8 @@
         const q = filterText.trim().toLowerCase();
         chaptersEl.innerHTML = "";
 
-        data.forEach((ch) => {
+        let total = 0;
+        data.forEach((ch, chapterIndex) => {
           const mediaType = ch.mediaType === "audio" ? "audio" : "video";
           const chapterMatches = ch.chapterTitle.toLowerCase().includes(q);
           const matchingVideos = !q || chapterMatches
@@ -513,15 +566,22 @@
 
           if (q && !chapterMatches && matchingVideos.length === 0) return;
 
-          const details = document.createElement("details");
-          if (q && (chapterMatches || matchingVideos.length > 0)) details.open = true;
+          total += matchingVideos.length;
+          const details = document.createElement("section");
+          details.className = "chapter";
+          const heading = document.createElement("h2");
+          heading.className = "chapter-heading";
+          const summary = document.createElement("button");
+          summary.type = "button";
+          summary.className = "chapter-toggle";
+          summary.id = `chapter-toggle-${chapterIndex}`;
+          summary.setAttribute("aria-expanded", String(Boolean(q)));
+          summary.setAttribute("aria-controls", `chapter-content-${chapterIndex}`);
 
-          const summary = document.createElement("summary");
-
-          const left = document.createElement("div");
+          const left = document.createElement("span");
           left.className = "summary-left";
 
-          const title = document.createElement("div");
+          const title = document.createElement("span");
           title.textContent = ch.chapterTitle;
 
           const chip = document.createElement("span");
@@ -533,15 +593,23 @@
           left.appendChild(title);
           left.appendChild(chip);
 
-          const chev = document.createElement("div");
+          const chev = document.createElement("span");
           chev.className = "chev";
           chev.textContent = "▾";
+          chev.setAttribute("aria-hidden", "true");
 
           summary.appendChild(left);
           summary.appendChild(chev);
 
           const content = document.createElement("div");
           content.className = "content";
+          content.id = `chapter-content-${chapterIndex}`;
+          content.hidden = !q;
+          summary.addEventListener("click", () => {
+            const expanded = summary.getAttribute("aria-expanded") === "true";
+            summary.setAttribute("aria-expanded", String(!expanded));
+            content.hidden = expanded;
+          });
 
           const videosWrap = document.createElement("div");
           videosWrap.className = "videos";
@@ -550,7 +618,7 @@
             const card = document.createElement("div");
             card.className = "card";
 
-            const sources = get3PlaySources(v.embedUrl);
+            const sources = get3PlaySources(v.embedUrl, mediaType);
             const safeTitle = escapeHtml(v.title);
 
             const embedHtml = !sources
@@ -560,7 +628,7 @@
             </div>
           `
               : `
-            <div class="embed-3play">
+            <div class="embed-3play embed-3play--media">
               <iframe
                 src="${escapeHtml(sources.iframeUrl)}"
                 title="${safeTitle} - 3Play ${mediaType} and accessibility features"
@@ -570,15 +638,15 @@
               ></iframe>
             </div>
             <div class="pending openlink">
-              <div><a href="${escapeHtml(sources.hostedUrl)}" target="_blank" rel="noopener noreferrer">Open this ${mediaType} directly in 3Play (new tab)</a></div>
+              <div><a href="${escapeHtml(sources.hostedUrl)}" target="_blank" rel="noopener noreferrer">Open ${safeTitle} directly in 3Play (new tab)</a></div>
             </div>
           `;
 
             card.innerHTML = `
-          <h4>
+          <h3>
             <span>${safeTitle}</span>
             <span class="tag">3Play</span>
-          </h4>
+          </h3>
           ${embedHtml}
         `;
 
@@ -587,10 +655,14 @@
 
           content.appendChild(videosWrap);
 
-          details.appendChild(summary);
+          heading.appendChild(summary);
+          details.appendChild(heading);
           details.appendChild(content);
           chaptersEl.appendChild(details);
         });
+        document.getElementById("search-status").textContent = q
+          ? (total ? `${total} matching media ${total === 1 ? "item" : "items"} found.` : "No matching videos or audio files found.")
+          : "";
       }
 
       searchEl.addEventListener("input", (e) => render(e.target.value));
